@@ -1,0 +1,7 @@
+digraph G { rankdir=TB; bgcolor="white"; nodesep=0.45; ranksep=0.5; node [shape=ellipse, style=filled, fillcolor="#dbe8ff", fontname="Helvetica", fontsize=17]; edge [fontname="Helvetica", fontsize=15];
+New; Triaged; Retrieved [label="Facts\nRetrieved"]; Pending [label="Action\nPending"]; Done [label="Action\nDone"]; Escalated [fillcolor="#fde7e9"]; Resolved [fillcolor="#e6f4ea", shape=doublecircle]; Closed [fillcolor="#e6f4ea", shape=doublecircle];
+New->Triaged [label="classify"]; Triaged->Retrieved [label="read DB"]; Triaged->Escalated [label="urgent"];
+Retrieved->Resolved [label="answer"]; Retrieved->Pending [label="propose"]; Retrieved->Escalated [label="unsure"];
+Pending->Done [label="policy + API ok"]; Pending->Escalated [label="blocked / fails"]; Pending->Retrieved [label="retry", style=dashed];
+Done->Resolved [label="verified"]; Escalated->Resolved [label="human fixes"]; Resolved->Closed [label="confirmed"];
+}

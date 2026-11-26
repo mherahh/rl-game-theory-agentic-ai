@@ -1,0 +1,5 @@
+digraph G { rankdir=TB; bgcolor="white"; nodesep=0.4; ranksep=0.4;
+node [shape=box, style="rounded,filled", fillcolor="#dbe8ff", fontname="Helvetica", fontsize=16, margin="0.2,0.1"]; edge [fontname="Helvetica", fontsize=14];
+a [label="1. Customer message"]; b [label="2. Triage: intent + urgency"]; c [label="3. Retrieve facts from DB"]; d [label="4. Supervisor plans next step"]; e [label="5. Policy check"]; f [label="6. Execute action\n(refund / cancel / reply)"]; g [label="7. Verify result in DB"]; h [label="8. Reply and close ticket", fillcolor="#e6f4ea"]; x [label="Escalate to human\nwith context summary", fillcolor="#fde7e9"];
+a->b->c->d->e; e->f [label="allowed"]; e->x [label="blocked"]; f->g; g->h; g->d [label="failed: retry", style=dashed, constraint=false]; d->x [label="low confidence", style=dashed, constraint=false];
+}

@@ -1,0 +1,19 @@
+digraph G { rankdir=TB; bgcolor="white"; nodesep=0.35; ranksep=0.5;
+node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=16, margin="0.18,0.1"]; edge [fontname="Helvetica", fontsize=14];
+Customer [label="Customer (chat UI)", fillcolor="#eeeeee"];
+API [label="FastAPI backend", fillcolor="#eeeeee"];
+Sup [label="Supervisor Agent\n(LangGraph router)", fillcolor="#dbe8ff"];
+RL [label="RL layer (proposed)\nlearns next step\nreward = resolved - cost - risk", fillcolor="#fff4c2", style="rounded,filled,dashed"];
+LLM [label="LLM (OpenRouter)", fillcolor="#f3e5f5"];
+Tri [label="Triage\nAgent", fillcolor="#e6f4ea"]; Ret [label="Retrieval\nAgent", fillcolor="#e6f4ea"]; Act [label="Action\nAgent", fillcolor="#e6f4ea"]; Esc [label="Escalation\nAgent", fillcolor="#e6f4ea"];
+DB [label="SQLite\norders, accounts", shape=cylinder, fillcolor="#ffe9c7"];
+Pol [label="Policy Guard\n(hard rules)", fillcolor="#fde7e9"];
+Human [label="Human support\nagent", fillcolor="#eeeeee"];
+Tools [label="Refund / cancel APIs", fillcolor="#ffe9c7"];
+Customer -> API [dir=both]; API -> Sup;
+Sup -> Tri; Sup -> Ret; Sup -> Act; Sup -> Esc;
+Ret -> DB; Act -> Pol [label="check"]; Esc -> Human; Pol -> Tools [label="if allowed"];
+{rank=same; Sup; RL; LLM}
+RL -> Sup [style=dashed, label="advice"]; Sup -> LLM [style=dotted, label="calls"];
+Tools -> RL [style=dashed, label="reward", constraint=false];
+}

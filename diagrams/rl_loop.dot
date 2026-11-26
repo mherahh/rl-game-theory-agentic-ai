@@ -1,0 +1,6 @@
+digraph G { rankdir=LR; bgcolor="white"; node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=12, margin="0.25,0.15"]; edge [fontname="Helvetica", fontsize=11];
+Agent [label="AGENT\n(policy π, Q-table / network)", fillcolor="#dbe8ff"];
+Env [label="ENVIRONMENT\n(Taxi grid, rules, rewards)", fillcolor="#ffe9c7"];
+Agent -> Env [label="action a(t)"];
+Env -> Agent [label="next state s(t+1)\nreward r(t+1)", constraint=false];
+}

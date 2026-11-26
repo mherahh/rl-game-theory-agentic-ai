@@ -1,0 +1,11 @@
+digraph G { rankdir=TB; bgcolor="white"; nodesep=0.35; ranksep=0.35; node [fontname="Helvetica", fontsize=17, style=filled, fillcolor="#f4f4f4"]; edge [fontname="Helvetica", fontsize=15];
+s [shape=oval, label="Customer request", fillcolor="#e6f4ea"];
+q1 [shape=diamond, label="Intent clear?", fillcolor="#fff4c2"]; ask [shape=box, label="Ask clarifying\nquestion"];
+q2 [shape=diamond, label="Needs account\ndata?", fillcolor="#fff4c2"]; get [shape=box, label="Read order/account\nfrom DB"];
+q3 [shape=diamond, label="Needs real\naction?", fillcolor="#fff4c2"]; ans [shape=box, label="Answer from facts"];
+q4 [shape=diamond, label="Policy\nallows?", fillcolor="#fff4c2"]; run [shape=box, label="Call action API"];
+q5 [shape=diamond, label="Action\nsucceeded?", fillcolor="#fff4c2"]; esc [shape=box, label="Escalate with context", fillcolor="#fde7e9"];
+done [shape=oval, label="Reply and close", fillcolor="#e6f4ea"];
+s->q1; q1->ask [label="no"]; ask->q1; q1->q2 [label="yes"]; q2->get [label="yes"]; get->q3; q2->q3 [label="no"];
+q3->ans [label="no"]; ans->done; q3->q4 [label="yes"]; q4->run [label="yes"]; q4->esc [label="no"]; run->q5; q5->done [label="yes"]; q5->esc [label="no"]; esc->done;
+}
